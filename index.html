@@ -82,11 +82,25 @@ mark.ask{background:#dbe7ff;color:#1f3a93;border:1px dashed #5b7bd5;border-radiu
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 
 /* 단면 비교(끌기) */
-.cmp-box{grid-area:s;margin:0;animation:up .6s .12s ease-out both}
+.cmp-box{margin:0}
+.gcmp p{margin:8px 0 0;color:var(--muted)}
+/* 첫 화면 업체 사진 넘김 */
+.show{grid-area:s;margin:0;animation:up .6s .12s ease-out both}
+.show-f{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--grout);box-shadow:0 22px 44px -26px rgba(15,44,53,.6)}
+.show-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.show-f img.on{opacity:1}
+.show-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.show-nav button{height:48px;border-radius:6px;cursor:pointer}
+.show-nav [data-i]{width:64px;padding:0;border:2px solid transparent;overflow:hidden;background:none;opacity:.55;transition:opacity .2s}
+.show-nav [data-i][aria-pressed="true"],.show-nav [data-i]:hover{opacity:1}
+.show-nav [data-i][aria-pressed="true"]{border-color:var(--ink)}
+.show-nav [data-i] img{display:block;width:100%;height:100%;object-fit:cover}
+.show-nav .pp{margin-left:auto;padding:0 14px;font:600 14px/1 Pretendard,sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.show-f img{transition:none}}
 .cmp{--pos:50%;position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--grout);box-shadow:0 22px 44px -26px rgba(15,44,53,.6);user-select:none}
 .cmp>svg,.cmp .ph{position:absolute;inset:0;width:100%;height:100%;display:none}
 .cmp .ph{object-fit:cover}
-.cmp[data-case="window"] .c-window,.cmp[data-case="house"] .c-house,.cmp[data-case="work"] .c-work,.cmp[data-case="glass"]>svg{display:block}
+.cmp[data-case="glass"]>svg{display:block}
 .cmp .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .cmp .t{font-family:Pretendard,sans-serif;font-weight:700;font-size:30px;fill:var(--ink)}
 .cmp .tag{position:absolute;top:12px;padding:4px 10px;border-radius:4px;font-size:14px;font-weight:700;pointer-events:none}
@@ -523,27 +537,12 @@ footer a{color:#fff}
       </div>
       <ul class="facts"><li>대전 전역 출장</li><li>유리 가공·시공</li><li>샤시·창호 공사</li></ul>
     </div>
-    <figure class="cmp-box">
-      <div class="cmp" data-case="window">
-        <img class="after ph c-window" src="img/ba-window-a-1280.webp" srcset="img/ba-window-a-640.webp 640w, img/ba-window-a-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="교체 후 예시 사진: 같은 자리에 새 나무 창틀과 유리를 단 네 짝 창" fetchpriority="high">
-        <img class="before ph c-window" src="img/ba-window-b-1280.webp" srcset="img/ba-window-b-640.webp 640w, img/ba-window-b-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="교체 전 예시 사진: 낡은 분홍 창틀에 커튼이 쳐진 네 짝 창">
-        <img class="after ph c-house" src="img/ba-house-a-1280.webp" srcset="img/ba-house-a-640.webp 640w, img/ba-house-a-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="리모델링 후 예시 사진: 같은 자리에 새로 칠한 단층집과 발코니·차고 문을 단 2층 건물" loading="lazy">
-        <img class="before ph c-house" src="img/ba-house-b-1280.webp" srcset="img/ba-house-b-640.webp 640w, img/ba-house-b-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="리모델링 전 예시 사진: 낡은 단층집과 아래층이 트인 2층 건물" loading="lazy">
-        <img class="after ph c-work" src="img/ba-work-a-1280.webp" srcset="img/ba-work-a-640.webp 640w, img/ba-work-a-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="작업 후 예시 사진: 새 창호를 닫아 둔 같은 창, 창턱에 공구" loading="lazy">
-        <img class="before ph c-work" src="img/ba-work-b-1280.webp" srcset="img/ba-work-b-640.webp 640w, img/ba-work-b-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="작업 중 예시 사진: 창을 열어 둔 창턱에 앉아 창호를 손보는 작업자" loading="lazy">
-        <svg class="after" viewBox="0 0 800 600" aria-hidden="true" focusable="false"><defs><linearGradient id="coldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f0"/><stop offset="1" stop-color="#e9f4f7"/></linearGradient><linearGradient id="warmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e9"/><stop offset="1" stop-color="#f7e0c6"/></linearGradient><marker id="ahB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d2602a"/></marker><pattern id="dotsB" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f2faf8"/><circle cx="7" cy="7" r="1.6" fill="#a9d6cd"/></pattern></defs><rect width="800" height="232" fill="url(#coldB)"/><rect y="232" width="800" height="136" fill="#f6fafa"/><rect y="368" width="800" height="232" fill="url(#warmB)"/><text class="t" x="36" y="196">바깥</text><text class="t" x="36" y="560">실내</text><rect y="264" width="800" height="68" fill="url(#dotsB)"/><path d="M230 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L186 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M350 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L306 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M460 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L416 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M560 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L516 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M560 328 q8 -18 0 -36 q-8 -18 0 -36 q8 -18 0 -36 q-8 -18 0 -36 q8 -18 0 -36 q-8 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="2" stroke-linecap="round" opacity=".45" marker-end="url(#ahB)"/><rect y="246" width="800" height="18" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><rect y="332" width="800" height="18" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><rect y="328" width="800" height="4" fill="#178a74"/><text class="t" x="772" y="232" text-anchor="end">유리 2장</text><text class="t" x="772" y="308" text-anchor="end">공기층</text><path d="M762 336V374" stroke="#0f2c35" stroke-width="2"/><circle cx="762" cy="331" r="5" fill="#0f2c35"/><text class="t" x="748" y="402" text-anchor="end">로이 코팅</text></svg>
-        <svg class="before" viewBox="0 0 800 600" aria-hidden="true" focusable="false"><defs><linearGradient id="coldA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f0"/><stop offset="1" stop-color="#e9f4f7"/></linearGradient><linearGradient id="warmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e9"/><stop offset="1" stop-color="#f7e0c6"/></linearGradient><marker id="ahA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d2602a"/></marker></defs><rect width="800" height="232" fill="url(#coldA)"/><rect y="232" width="800" height="136" fill="#f6fafa"/><rect y="368" width="800" height="232" fill="url(#warmA)"/><text class="t" x="36" y="196">바깥</text><text class="t" x="36" y="560">실내</text><path d="M230 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M350 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M460 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M560 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><rect y="288" width="800" height="24" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><text class="t" x="36" y="272">유리 1장</text></svg>
-        <span class="tag b" id="tag-b" aria-hidden="true">교체 전</span>
-        <span class="tag a" id="tag-a" aria-hidden="true">교체 후</span>
-        <input type="range" min="0" max="100" value="50" step="1" aria-label="비교: 왼쪽이 교체 전, 오른쪽이 교체 후" aria-valuetext="교체 전 50%, 교체 후 50%" aria-describedby="cmp-d">
-        <span class="bar" aria-hidden="true"></span>
-        <span class="knob" aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M7 1 1 7l6 6M19 1l6 6-6 6" fill="none" stroke="#0f2c35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
+    <figure class="show">
+      <div class="show-f"><img class="on" src="img/place-8-640.webp" srcset="img/place-8-640.webp 640w, img/place-8-1200.webp 1200w" sizes="(min-width:960px) 56vw, 100vw" width="1200" height="1200" alt="바닥부터 천장까지 이어진 유리창 앞 거실" fetchpriority="high"><img src="img/place-9-640.webp" srcset="img/place-9-640.webp 640w, img/place-9-1200.webp 1200w" sizes="(min-width:960px) 56vw, 100vw" width="1200" height="1200" alt="통유리창으로 둘러싸인 밝은 사무실과 책상" loading="lazy" decoding="async"><img src="img/place-3-640.webp" srcset="img/place-3-640.webp 640w, img/place-3-1200.webp 1200w" sizes="(min-width:960px) 56vw, 100vw" width="1200" height="1200" alt="큰 유리창과 현관문이 있는 주택 1층 외관과 데크" loading="lazy" decoding="async"><img src="img/place-4-640.webp" srcset="img/place-4-640.webp 640w, img/place-4-1200.webp 1200w" sizes="(min-width:960px) 56vw, 100vw" width="1200" height="1200" alt="계단 옆 미닫이 창호와 베란다가 있는 흰 벽 실내" loading="lazy" decoding="async"></div>
       <figcaption>
-        <div class="cases" role="group" aria-label="비교 고르기"><button type="button" aria-pressed="true" data-case="window" data-b="교체 전" data-a="교체 후" data-cap="창 교체 · 예시 사진(위키미디어 공용 · Raquel Baranow · CC BY 2.0), 한성복층유리 시공 아님" data-desc="같은 창을 교체 전과 교체 후에 찍은 예시 사진입니다. 왼쪽은 낡은 창틀에 커튼이 쳐진 옛 창, 오른쪽은 새 창틀과 유리로 바꾼 창입니다.">창 교체</button><button type="button" aria-pressed="false" data-case="house" data-b="리모델링 전" data-a="리모델링 후" data-cap="주택 리모델링 · 예시 사진(위키미디어 공용 · Michael E. Arth · CC BY-SA 4.0), 한성복층유리 시공 아님" data-desc="같은 자리의 집 두 채를 리모델링 전과 후에 찍은 예시 사진입니다. 오른쪽 2층 건물은 발코니와 차고 문을 새로 달았습니다.">주택 리모델링</button><button type="button" aria-pressed="false" data-case="work" data-b="교체 작업 중" data-a="교체 후" data-cap="창호 작업 · 예시 사진(Pexels · Ksenia Chernaya · Pexels 라이선스), 한성복층유리 시공 아님" data-desc="같은 창을 창호 교체 작업 중과 작업 후에 찍은 예시 사진입니다. 왼쪽은 창을 열어 두고 작업하는 모습, 오른쪽은 새 창호를 닫아 둔 모습입니다.">창호 작업</button><button type="button" aria-pressed="false" data-case="glass" data-b="단판 유리" data-a="로이복층유리" data-cap="유리 단면 · 설명 그림. 화살표는 실내 열이 드나드는 방향입니다." data-desc="단판 유리는 유리 1장이라 실내 열을 나타낸 화살표가 바깥까지 지나갑니다. 로이복층유리는 유리 2장 사이에 공기층이 있고 안쪽 유리에 로이 코팅이 있어, 화살표 대부분이 실내 쪽으로 되돌아오고 일부만 지나갑니다.">유리 단면</button></div>
-        <p class="cap" id="cap">창 교체 · 예시 사진(위키미디어 공용 · Raquel Baranow · CC BY 2.0), 한성복층유리 시공 아님</p>
+        <div class="show-nav" role="group" aria-label="사진 고르기"><button type="button" data-i="0" aria-pressed="true" aria-label="사진 1: 바닥부터 천장까지 이어진 유리창 앞 거실" data-cap="바닥부터 천장까지 이어진 유리창 앞 거실 · 한성복층유리 플레이스 사진"><img src="img/place-8-640.webp" alt="" width="64" height="48" loading="lazy" decoding="async"></button><button type="button" data-i="1" aria-pressed="false" aria-label="사진 2: 통유리창으로 둘러싸인 밝은 사무실과 책상" data-cap="통유리창으로 둘러싸인 밝은 사무실과 책상 · 한성복층유리 플레이스 사진"><img src="img/place-9-640.webp" alt="" width="64" height="48" loading="lazy" decoding="async"></button><button type="button" data-i="2" aria-pressed="false" aria-label="사진 3: 큰 유리창과 현관문이 있는 주택 1층 외관과 데크" data-cap="큰 유리창과 현관문이 있는 주택 1층 외관과 데크 · 한성복층유리 플레이스 사진"><img src="img/place-3-640.webp" alt="" width="64" height="48" loading="lazy" decoding="async"></button><button type="button" data-i="3" aria-pressed="false" aria-label="사진 4: 계단 옆 미닫이 창호와 베란다가 있는 흰 벽 실내" data-cap="계단 옆 미닫이 창호와 베란다가 있는 흰 벽 실내 · 한성복층유리 플레이스 사진"><img src="img/place-4-640.webp" alt="" width="64" height="48" loading="lazy" decoding="async"></button><button type="button" class="pp">멈춤</button></div>
+        <p class="cap" id="show-cap">바닥부터 천장까지 이어진 유리창 앞 거실 · 한성복층유리 플레이스 사진</p>
       </figcaption>
-      <p class="sr" id="cmp-d">같은 창을 교체 전과 교체 후에 찍은 예시 사진입니다. 왼쪽은 낡은 창틀에 커튼이 쳐진 옛 창, 오른쪽은 새 창틀과 유리로 바꾼 창입니다.</p>
     </figure>
   </div>
 </section>
@@ -553,6 +552,28 @@ footer a{color:#fff}
     <div class="sec-head rv">
       <h2 id="h-work">시공 종류</h2>
       <p>창과 베란다부터 사무실 칸막이, 식탁 위 유리까지 맡습니다. 시공 금액은 전화로 문의해 주세요.</p>
+    </div>
+    <div class="pblock gcmp">
+      <div>
+        <h3 class="caph">단판 유리와 로이복층유리</h3>
+        <p id="cmp-d">단판 유리는 유리 1장이라 실내 열을 나타낸 화살표가 바깥까지 지나갑니다. 로이복층유리는 유리 2장 사이에 공기층이 있고 안쪽 유리에 로이 코팅이 있어, 화살표 대부분이 실내 쪽으로 되돌아오고 일부만 지나갑니다. 가운데 손잡이를 좌우로 끌어 비교해 보세요.</p>
+      </div>
+      <figure class="cmp-box">
+        <div class="cmp" data-case="glass">
+          
+          <svg class="after" viewBox="0 0 800 600" aria-hidden="true" focusable="false"><defs><linearGradient id="coldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f0"/><stop offset="1" stop-color="#e9f4f7"/></linearGradient><linearGradient id="warmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e9"/><stop offset="1" stop-color="#f7e0c6"/></linearGradient><marker id="ahB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d2602a"/></marker><pattern id="dotsB" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f2faf8"/><circle cx="7" cy="7" r="1.6" fill="#a9d6cd"/></pattern></defs><rect width="800" height="232" fill="url(#coldB)"/><rect y="232" width="800" height="136" fill="#f6fafa"/><rect y="368" width="800" height="232" fill="url(#warmB)"/><text class="t" x="36" y="196">바깥</text><text class="t" x="36" y="560">실내</text><rect y="264" width="800" height="68" fill="url(#dotsB)"/><path d="M230 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L186 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M350 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L306 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M460 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L416 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M560 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L516 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M560 328 q8 -18 0 -36 q-8 -18 0 -36 q8 -18 0 -36 q-8 -18 0 -36 q8 -18 0 -36 q-8 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="2" stroke-linecap="round" opacity=".45" marker-end="url(#ahB)"/><rect y="246" width="800" height="18" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><rect y="332" width="800" height="18" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><rect y="328" width="800" height="4" fill="#178a74"/><text class="t" x="772" y="232" text-anchor="end">유리 2장</text><text class="t" x="772" y="308" text-anchor="end">공기층</text><path d="M762 336V374" stroke="#0f2c35" stroke-width="2"/><circle cx="762" cy="331" r="5" fill="#0f2c35"/><text class="t" x="748" y="402" text-anchor="end">로이 코팅</text></svg>
+          <svg class="before" viewBox="0 0 800 600" aria-hidden="true" focusable="false"><defs><linearGradient id="coldA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f0"/><stop offset="1" stop-color="#e9f4f7"/></linearGradient><linearGradient id="warmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e9"/><stop offset="1" stop-color="#f7e0c6"/></linearGradient><marker id="ahA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d2602a"/></marker></defs><rect width="800" height="232" fill="url(#coldA)"/><rect y="232" width="800" height="136" fill="#f6fafa"/><rect y="368" width="800" height="232" fill="url(#warmA)"/><text class="t" x="36" y="196">바깥</text><text class="t" x="36" y="560">실내</text><path d="M230 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M350 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M460 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M560 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><rect y="288" width="800" height="24" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><text class="t" x="36" y="272">유리 1장</text></svg>
+          <span class="tag b" id="tag-b" aria-hidden="true">단판 유리</span>
+          <span class="tag a" id="tag-a" aria-hidden="true">로이복층유리</span>
+          <input type="range" min="0" max="100" value="50" step="1" aria-label="비교: 왼쪽이 단판 유리, 오른쪽이 로이복층유리" aria-valuetext="단판 유리 50%, 로이복층유리 50%" aria-describedby="cmp-d">
+          <span class="bar" aria-hidden="true"></span>
+          <span class="knob" aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M7 1 1 7l6 6M19 1l6 6-6 6" fill="none" stroke="#0f2c35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <figcaption>
+          
+          <p class="cap" id="cap">유리 단면 · 설명 그림. 화살표는 실내 열이 드나드는 방향입니다.</p>
+        </figcaption>
+      </figure>
     </div>
     <div class="pblock">
       <figure class="pimg"><img src="img/place-2-640.webp" srcset="img/place-2-640.webp 640w, img/place-2-1109.webp 1109w" sizes="(min-width:960px) 34vw, 100vw" width="1109" height="1087" alt="흰색 창틀에 끼운 큰 유리창, 바깥으로 도시가 내려다보이는 실내" loading="lazy" decoding="async"></figure>
@@ -722,7 +743,6 @@ footer a{color:#fff}
         <li><b>개인정보 보호책임자</b> 지용환(대표), 전화 010-8399-6261</li>
       </ol>
     </details>
-    <p class="made">첫 화면 비교 사진은 다른 곳의 예시 사진이며 한성복층유리 시공이 아닙니다. 창 교체 — <a href="https://commons.wikimedia.org/wiki/File:Before-After_at_the_Guesthouse-Office_(6841538912).jpg" target="_blank" rel="noopener">Raquel Baranow</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.ko" target="_blank" rel="noopener">CC BY 2.0</a>(위키미디어 공용) · 주택 리모델링 — <a href="https://commons.wikimedia.org/wiki/File:Cracktown_to_Garden_District_DeLand_Florida_by_Michael_E._Arth.jpg" target="_blank" rel="noopener">Michael E. Arth</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>(위키미디어 공용) · 창호 작업 — <a href="https://www.pexels.com/photo/5691504/" target="_blank" rel="noopener">Ksenia Chernaya</a>, <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels 라이선스</a>(Pexels). 변경: 전·후 두 장을 같은 틀로 잘라 크기를 맞췄고(위키미디어 두 장은 위·아래로 붙은 원본을 나눠 씀), 바꾼 사진도 원래 라이선스를 따릅니다.</p>
     <p class="made">제작 브랜드리움 <a href="https://brandrium.kr/">brandrium.kr</a></p>
   </div>
 </footer>
@@ -761,9 +781,9 @@ footer a{color:#fff}
     range.setAttribute('aria-label', '비교: 왼쪽이 ' + d.b + ', 오른쪽이 ' + d.a);
     stop(); range.value = 50; set(50);
   }));
-  // 첫 화면에서 한 번만 손잡이를 살짝 움직여 끌 수 있다는 것을 보여 준다
-  if (!still) {
-    const t0 = performance.now() + 900;
+  // 비교 칸이 처음 화면에 들어올 때 한 번만 손잡이를 살짝 움직여 끌 수 있다는 것을 보여 준다
+  const wig = () => {
+    const t0 = performance.now() + 300;
     const step = t => {
       const k = Math.min(Math.max((t - t0) / 1400, 0), 1);
       const v = 50 - 16 * Math.sin(k * Math.PI);
@@ -771,6 +791,33 @@ footer a{color:#fff}
       if (k < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
+  };
+  if (!still) {
+    if ('IntersectionObserver' in window) {
+      const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { o.disconnect(); wig(); } }, { threshold: 0.6 });
+      o.observe(cmp);
+    } else wig();
+  }
+
+  // 첫 화면 업체 사진: 5초마다 넘김(움직임 줄이기 설정이면 멈춘 채). 작은 사진을 누르거나 '멈춤'을 누르면 멈춤
+  const show = $('.show');
+  if (show) {
+    const ims = [...show.querySelectorAll('.show-f img')], bs = [...show.querySelectorAll('[data-i]')], pp = show.querySelector('.pp');
+    let cur = 0, timer = 0;
+    const go = i => {
+      cur = i;
+      ims.forEach((m, k) => m.classList.toggle('on', k === i));
+      bs.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+      $('#show-cap').textContent = bs[i].dataset.cap;
+    };
+    const play = on => {
+      clearInterval(timer);
+      timer = on ? setInterval(() => go((cur + 1) % ims.length), 5000) : 0;
+      pp.textContent = on ? '멈춤' : '넘기기';
+    };
+    bs.forEach((b, k) => b.addEventListener('click', () => { play(false); go(k); }));
+    pp.addEventListener('click', () => play(!timer));
+    play(!still);
   }
 
   // 구역 제목 묶음: 처음 보일 때 한 번 떠오름(JS가 없으면 처음부터 보임)
