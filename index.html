@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한성복층유리 | 대전 유성구 유리·샤시·창호공사</title>
 <meta name="description" content="한성복층유리는 대전 유성구 복용동의 유리 가공·시공 업체입니다. 로이복층유리·강화유리·베란다유리·유리칸막이와 샤시·창호 공사를 하며 대전 전역에 출장합니다.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://hansungglass.brandrium.kr/">
 <meta name="msvalidate.01" content="5CABB5A87C28A259FF5A05285A8DB1B0">
 <meta property="og:type" content="website">
@@ -85,9 +84,9 @@ mark.ask{background:#dbe7ff;color:#1f3a93;border:1px dashed #5b7bd5;border-radiu
 /* 단면 비교(끌기) */
 .cmp-box{grid-area:s;margin:0;animation:up .6s .12s ease-out both}
 .cmp{--pos:50%;position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#fff;border:1px solid var(--grout);box-shadow:0 22px 44px -26px rgba(15,44,53,.6);user-select:none}
-.cmp svg,.cmp .ph{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp>svg,.cmp .ph{position:absolute;inset:0;width:100%;height:100%;display:none}
 .cmp .ph{object-fit:cover}
-.cmp[data-case="photo"] svg,.cmp[data-case="glass"] .ph{display:none}
+.cmp[data-case="window"] .c-window,.cmp[data-case="house"] .c-house,.cmp[data-case="work"] .c-work,.cmp[data-case="glass"]>svg{display:block}
 .cmp .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
 .cmp .t{font-family:Pretendard,sans-serif;font-weight:700;font-size:30px;fill:var(--ink)}
 .cmp .tag{position:absolute;top:12px;padding:4px 10px;border-radius:4px;font-size:14px;font-weight:700;pointer-events:none}
@@ -451,7 +450,7 @@ footer a{color:#fff}
      "name": "어느 지역까지 출장하나요?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "대전 전역(유성구·서구·중구·동구·대덕구)에 출장합니다. 그 밖의 지역은 전화(010-8399-6261)로 문의해 주시면 자세히 상담해 드립니다."
+      "text": "대전 전역(유성구·서구·중구·동구·대덕구)에 출장합니다. 대전 인근 지역도 출장할 수 있으니 전화(010-8399-6261)로 먼저 문의해 주세요."
      }
     },
     {
@@ -502,7 +501,6 @@ footer a{color:#fff}
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<p class="draft"><b>브랜드리움이 사장님 확인용으로 만든 초안이며 한성복층유리 공식 페이지가 아닙니다(2026-12-21).</b> 파란 칸은 확인이 필요한 곳이고, 문의는 실제로 접수되지 않습니다.</p>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#main" aria-label="한성복층유리 처음으로"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#0f2c35"/><rect x="5" y="5" width="9" height="20" fill="#84e0cf"/><rect x="16" y="5" width="9" height="20" fill="#e9f6f3"/><path d="M6.5 12.5 12 7M6.5 17 12 11.5M17.5 12.5 23 7" stroke="#fff" stroke-width="1.4" opacity=".85"/></svg><span><b>한성복층유리</b><small>유리·샤시·창호 · 대전 유성구</small></span></a>
@@ -516,7 +514,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="ht-a">
       <h1 id="h-hero">유리 가공부터 시공까지,<br>대전 한성복층유리</h1>
-      <p class="lead">대전 유성구 복용동의 유리 가공·시공 업체입니다. 로이복층유리·강화유리·베란다유리·유리칸막이와 샤시·창호 공사를 하며 대전 전역에 출장합니다.</p>
+      <p class="lead">대전 유성구 복용동의 유리 가공·시공 업체입니다. 로이복층유리·강화유리·베란다유리·유리칸막이와 <span class="nw">샤시·창호</span> 공사를 하며 대전 전역에 출장합니다.</p>
     </div>
     <div class="ht-b">
       <div class="btns">
@@ -526,23 +524,26 @@ footer a{color:#fff}
       <ul class="facts"><li>대전 전역 출장</li><li>유리 가공·시공</li><li>샤시·창호 공사</li></ul>
     </div>
     <figure class="cmp-box">
-      <div class="cmp" data-case="photo">
-        <img class="after ph" src="img/ba-after-1280.webp" srcset="img/ba-after-640.webp 640w, img/ba-after-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="작업 후 예시 사진: 새 창호를 닫아 둔 같은 창, 창턱에 공구" fetchpriority="high">
-        <img class="before ph" src="img/ba-before-1280.webp" srcset="img/ba-before-640.webp 640w, img/ba-before-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="작업 중 예시 사진: 창을 열어 둔 창턱에 앉아 창호를 손보는 작업자">
+      <div class="cmp" data-case="window">
+        <img class="after ph c-window" src="img/ba-window-a-1280.webp" srcset="img/ba-window-a-640.webp 640w, img/ba-window-a-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="교체 후 예시 사진: 같은 자리에 새 나무 창틀과 유리를 단 네 짝 창" fetchpriority="high">
+        <img class="before ph c-window" src="img/ba-window-b-1280.webp" srcset="img/ba-window-b-640.webp 640w, img/ba-window-b-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="교체 전 예시 사진: 낡은 분홍 창틀에 커튼이 쳐진 네 짝 창">
+        <img class="after ph c-house" src="img/ba-house-a-1280.webp" srcset="img/ba-house-a-640.webp 640w, img/ba-house-a-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="리모델링 후 예시 사진: 같은 자리에 새로 칠한 단층집과 발코니·차고 문을 단 2층 건물" loading="lazy">
+        <img class="before ph c-house" src="img/ba-house-b-1280.webp" srcset="img/ba-house-b-640.webp 640w, img/ba-house-b-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="리모델링 전 예시 사진: 낡은 단층집과 아래층이 트인 2층 건물" loading="lazy">
+        <img class="after ph c-work" src="img/ba-work-a-1280.webp" srcset="img/ba-work-a-640.webp 640w, img/ba-work-a-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="작업 후 예시 사진: 새 창호를 닫아 둔 같은 창, 창턱에 공구" loading="lazy">
+        <img class="before ph c-work" src="img/ba-work-b-1280.webp" srcset="img/ba-work-b-640.webp 640w, img/ba-work-b-1280.webp 1280w" sizes="(min-width:960px) 56vw, 100vw" width="1280" height="960" alt="작업 중 예시 사진: 창을 열어 둔 창턱에 앉아 창호를 손보는 작업자" loading="lazy">
         <svg class="after" viewBox="0 0 800 600" aria-hidden="true" focusable="false"><defs><linearGradient id="coldB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f0"/><stop offset="1" stop-color="#e9f4f7"/></linearGradient><linearGradient id="warmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e9"/><stop offset="1" stop-color="#f7e0c6"/></linearGradient><marker id="ahB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d2602a"/></marker><pattern id="dotsB" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f2faf8"/><circle cx="7" cy="7" r="1.6" fill="#a9d6cd"/></pattern></defs><rect width="800" height="232" fill="url(#coldB)"/><rect y="232" width="800" height="136" fill="#f6fafa"/><rect y="368" width="800" height="232" fill="url(#warmB)"/><text class="t" x="36" y="196">바깥</text><text class="t" x="36" y="560">실내</text><rect y="264" width="800" height="68" fill="url(#dotsB)"/><path d="M230 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L186 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M350 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L306 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M460 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L416 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M560 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 L516 470" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahB)"/><path d="M560 328 q8 -18 0 -36 q-8 -18 0 -36 q8 -18 0 -36 q-8 -18 0 -36 q8 -18 0 -36 q-8 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="2" stroke-linecap="round" opacity=".45" marker-end="url(#ahB)"/><rect y="246" width="800" height="18" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><rect y="332" width="800" height="18" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><rect y="328" width="800" height="4" fill="#178a74"/><text class="t" x="772" y="232" text-anchor="end">유리 2장</text><text class="t" x="772" y="308" text-anchor="end">공기층</text><path d="M762 336V374" stroke="#0f2c35" stroke-width="2"/><circle cx="762" cy="331" r="5" fill="#0f2c35"/><text class="t" x="748" y="402" text-anchor="end">로이 코팅</text></svg>
         <svg class="before" viewBox="0 0 800 600" aria-hidden="true" focusable="false"><defs><linearGradient id="coldA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f0"/><stop offset="1" stop-color="#e9f4f7"/></linearGradient><linearGradient id="warmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf4e9"/><stop offset="1" stop-color="#f7e0c6"/></linearGradient><marker id="ahA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#d2602a"/></marker></defs><rect width="800" height="232" fill="url(#coldA)"/><rect y="232" width="800" height="136" fill="#f6fafa"/><rect y="368" width="800" height="232" fill="url(#warmA)"/><text class="t" x="36" y="196">바깥</text><text class="t" x="36" y="560">실내</text><path d="M230 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M350 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M460 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><path d="M560 548 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36 q11 -18 0 -36 q-11 -18 0 -36" fill="none" stroke="#d2602a" stroke-width="4" stroke-linecap="round" marker-end="url(#ahA)"/><rect y="288" width="800" height="24" fill="rgba(132,224,207,.55)" stroke="#2f8f80" stroke-width="2"/><text class="t" x="36" y="272">유리 1장</text></svg>
-        <span class="tag b" id="tag-b" aria-hidden="true">교체 작업 중</span>
+        <span class="tag b" id="tag-b" aria-hidden="true">교체 전</span>
         <span class="tag a" id="tag-a" aria-hidden="true">교체 후</span>
-        <input type="range" min="0" max="100" value="50" step="1" aria-label="비교: 왼쪽이 교체 작업 중, 오른쪽이 교체 후" aria-valuetext="교체 작업 중 50%, 교체 후 50%" aria-describedby="cmp-d">
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="비교: 왼쪽이 교체 전, 오른쪽이 교체 후" aria-valuetext="교체 전 50%, 교체 후 50%" aria-describedby="cmp-d">
         <span class="bar" aria-hidden="true"></span>
         <span class="knob" aria-hidden="true"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M7 1 1 7l6 6M19 1l6 6-6 6" fill="none" stroke="#0f2c35" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <figcaption>
-        <div class="cases" role="group" aria-label="비교 고르기"><button type="button" aria-pressed="true" data-case="photo" data-b="교체 작업 중" data-a="교체 후" data-cap="창호 교체 · 예시 사진(Pexels 무료 사진, 한성복층유리 시공 아님)" data-desc="같은 창을 창호 교체 작업 중과 작업 후에 찍은 예시 사진입니다. 왼쪽은 창을 열어 두고 작업하는 모습, 오른쪽은 새 창호를 닫아 둔 모습입니다.">창호 교체</button><button type="button" aria-pressed="false" data-case="glass" data-b="단판 유리" data-a="로이복층유리" data-cap="유리 단면 · 설명 그림. 화살표는 실내 열이 드나드는 방향입니다." data-desc="단판 유리는 유리 1장이라 실내 열을 나타낸 화살표가 바깥까지 지나갑니다. 로이복층유리는 유리 2장 사이에 공기층이 있고 안쪽 유리에 로이 코팅이 있어, 화살표 대부분이 실내 쪽으로 되돌아오고 일부만 지나갑니다.">유리 단면</button></div>
-        <p class="cap" id="cap">창호 교체 · 예시 사진(Pexels 무료 사진, 한성복층유리 시공 아님)</p>
-        <p class="cap"><mark class="ask">시공 전후 사진(같은 자리·같은 구도)이 있으면 이 자리에 넣기 사장님 확인</mark></p>
+        <div class="cases" role="group" aria-label="비교 고르기"><button type="button" aria-pressed="true" data-case="window" data-b="교체 전" data-a="교체 후" data-cap="창 교체 · 예시 사진(위키미디어 공용 · Raquel Baranow · CC BY 2.0), 한성복층유리 시공 아님" data-desc="같은 창을 교체 전과 교체 후에 찍은 예시 사진입니다. 왼쪽은 낡은 창틀에 커튼이 쳐진 옛 창, 오른쪽은 새 창틀과 유리로 바꾼 창입니다.">창 교체</button><button type="button" aria-pressed="false" data-case="house" data-b="리모델링 전" data-a="리모델링 후" data-cap="주택 리모델링 · 예시 사진(위키미디어 공용 · Michael E. Arth · CC BY-SA 4.0), 한성복층유리 시공 아님" data-desc="같은 자리의 집 두 채를 리모델링 전과 후에 찍은 예시 사진입니다. 오른쪽 2층 건물은 발코니와 차고 문을 새로 달았습니다.">주택 리모델링</button><button type="button" aria-pressed="false" data-case="work" data-b="교체 작업 중" data-a="교체 후" data-cap="창호 작업 · 예시 사진(Pexels · Ksenia Chernaya · Pexels 라이선스), 한성복층유리 시공 아님" data-desc="같은 창을 창호 교체 작업 중과 작업 후에 찍은 예시 사진입니다. 왼쪽은 창을 열어 두고 작업하는 모습, 오른쪽은 새 창호를 닫아 둔 모습입니다.">창호 작업</button><button type="button" aria-pressed="false" data-case="glass" data-b="단판 유리" data-a="로이복층유리" data-cap="유리 단면 · 설명 그림. 화살표는 실내 열이 드나드는 방향입니다." data-desc="단판 유리는 유리 1장이라 실내 열을 나타낸 화살표가 바깥까지 지나갑니다. 로이복층유리는 유리 2장 사이에 공기층이 있고 안쪽 유리에 로이 코팅이 있어, 화살표 대부분이 실내 쪽으로 되돌아오고 일부만 지나갑니다.">유리 단면</button></div>
+        <p class="cap" id="cap">창 교체 · 예시 사진(위키미디어 공용 · Raquel Baranow · CC BY 2.0), 한성복층유리 시공 아님</p>
       </figcaption>
-      <p class="sr" id="cmp-d">같은 창을 창호 교체 작업 중과 작업 후에 찍은 예시 사진입니다. 왼쪽은 창을 열어 두고 작업하는 모습, 오른쪽은 새 창호를 닫아 둔 모습입니다.</p>
+      <p class="sr" id="cmp-d">같은 창을 교체 전과 교체 후에 찍은 예시 사진입니다. 왼쪽은 낡은 창틀에 커튼이 쳐진 옛 창, 오른쪽은 새 창틀과 유리로 바꾼 창입니다.</p>
     </figure>
   </div>
 </section>
@@ -551,7 +552,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="sec-head rv">
       <h2 id="h-work">시공 종류</h2>
-      <p>창과 베란다부터 사무실 칸막이, 식탁 위 유리까지 맡습니다. 시공 금액은 전화로 문의해 주세요. <mark class="ask">공개할 대표 가격(있으면) 사장님 확인</mark></p>
+      <p>창과 베란다부터 사무실 칸막이, 식탁 위 유리까지 맡습니다. 시공 금액은 전화로 문의해 주세요.</p>
     </div>
     <div class="pblock">
       <figure class="pimg"><img src="img/place-2-640.webp" srcset="img/place-2-640.webp 640w, img/place-2-1109.webp 1109w" sizes="(min-width:960px) 34vw, 100vw" width="1109" height="1087" alt="흰색 창틀에 끼운 큰 유리창, 바깥으로 도시가 내려다보이는 실내" loading="lazy" decoding="async"></figure>
@@ -594,7 +595,7 @@ footer a{color:#fff}
       <h2 id="h-steps">시공 순서</h2>
       <p>전화·문자·문의 칸 어느 쪽으로든 시작하실 수 있습니다.</p>
     </div>
-    <ol class="steps"><li><span class="n" aria-hidden="true">1</span><h3>문의</h3><p>전화·문자나 아래 문의 칸으로 시공할 곳과 유리 종류, 대략 크기를 알려 주세요.</p></li><li><span class="n" aria-hidden="true">2</span><h3>견적·일정</h3><p>크기와 유리 사양을 확인해 금액과 시공 날짜를 안내합니다. <mark class="ask">방문 실측 여부·비용 사장님 확인</mark></p></li><li><span class="n" aria-hidden="true">3</span><h3>가공·시공</h3><p>유리를 크기에 맞춰 가공한 뒤 정한 날 시공합니다.</p></li></ol>
+    <ol class="steps"><li><span class="n" aria-hidden="true">1</span><h3>문의</h3><p>전화·문자나 아래 문의 칸으로 시공할 곳과 유리 종류, 대략 크기를 알려 주세요.</p></li><li><span class="n" aria-hidden="true">2</span><h3>견적·일정</h3><p>크기와 유리 사양을 확인해 금액과 시공 날짜를 안내합니다.</p></li><li><span class="n" aria-hidden="true">3</span><h3>가공·시공</h3><p>유리를 크기에 맞춰 가공한 뒤 정한 날 시공합니다.</p></li></ol>
     <p class="promise"><b>시공 인력·장비</b> · 유리 설치·시공 전문 교육을 받은 인력이 전문 장비로 작업합니다.</p>
     <div class="btns"><a class="btn glass" href="tel:01083996261"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>전화 상담</a><a class="btn line-w" href="#quote">문의 남기기</a></div>
   </div>
@@ -604,7 +605,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="sec-head rv">
       <h2 id="h-photos">현장 사진</h2>
-      <p>한성복층유리가 네이버 플레이스에 올린 사진입니다. <mark class="ask">사진별 시공 내용(장소·유리 종류) 사장님 확인</mark></p>
+      <p>한성복층유리가 네이버 플레이스에 올린 사진입니다.</p>
     </div>
     <ul class="gal"><li><img src="img/place-3-640.webp" srcset="img/place-3-640.webp 640w, img/place-3-1200.webp 1200w" sizes="(min-width:768px) 33vw, 50vw" width="1200" height="1200" alt="큰 유리창과 현관문이 있는 주택 1층 외관과 데크" loading="lazy" decoding="async"></li><li><img src="img/place-8-640.webp" srcset="img/place-8-640.webp 640w, img/place-8-1200.webp 1200w" sizes="(min-width:768px) 33vw, 50vw" width="1200" height="1200" alt="바닥부터 천장까지 이어진 유리창 앞 거실" loading="lazy" decoding="async"></li><li><img src="img/place-4-640.webp" srcset="img/place-4-640.webp 640w, img/place-4-1200.webp 1200w" sizes="(min-width:768px) 33vw, 50vw" width="1200" height="1200" alt="계단 옆 미닫이 창호와 베란다가 있는 흰 벽 실내" loading="lazy" decoding="async"></li><li><img src="img/place-6-640.webp" srcset="img/place-6-640.webp 640w, img/place-6-1200.webp 1200w" sizes="(min-width:768px) 33vw, 50vw" width="1200" height="1200" alt="짙은 색 창호와 난간이 있는 발코니" loading="lazy" decoding="async"></li><li><img src="img/place-7-640.webp" srcset="img/place-7-640.webp 640w, img/place-7-819.webp 819w" sizes="(min-width:768px) 33vw, 50vw" width="819" height="1016" alt="고층 사무실의 통유리창과 아래 환기창" loading="lazy" decoding="async"></li><li><img src="img/place-10-640.webp" srcset="img/place-10-640.webp 640w, img/place-10-1200.webp 1200w" sizes="(min-width:768px) 33vw, 50vw" width="1200" height="1200" alt="창이 길게 이어진 넓은 사무실" loading="lazy" decoding="async"></li></ul>
     <p class="gal-more">더 많은 사진은 <a href="https://m.place.naver.com/place/1236071188/home" target="_blank" rel="noopener">네이버 플레이스</a>에서 보실 수 있습니다.</p>
@@ -615,14 +616,14 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="sec-head rv">
       <h2 id="h-area">출장 지역</h2>
-      <p>대전 전역(유성구·서구·중구·동구·대덕구)에 출장합니다. 그 밖의 지역은 전화로 상담해 주세요.</p>
+      <p>대전 전역(유성구·서구·중구·동구·대덕구)에 출장합니다. 대전 인근 지역도 전화로 문의해 주시면 출장할 수 있습니다.</p>
     </div>
     <div class="area-grid">
       <div class="map">
-        <svg viewBox="0 0 520 420" role="img" aria-labelledby="map-t map-d"><title id="map-t">한성복층유리 출장 지역 약도</title><desc id="map-d">대전광역시 유성구, 서구, 중구, 동구, 대덕구 다섯 구 모두가 출장 지역이고, 대전 밖은 전화로 상담합니다. 매장은 유성구 복용동에 있습니다.</desc><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3" height="8" fill="#c9dad9"/></pattern></defs><rect width="520" height="420" fill="url(#hatch)"/><polygon points="40,70 260,40 285,150 240,215 215,300 150,350 50,300 25,180" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="260,40 420,45 480,130 440,175 340,170 285,150" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="285,150 340,170 330,250 300,330 230,380 150,350 215,300 240,215" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="340,170 390,200 380,300 330,380 230,380 300,330 330,250" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="440,175 480,130 495,260 450,360 330,380 380,300 390,200 340,170" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><g font-family="Pretendard,sans-serif" font-weight="700" fill="#0f2c35" text-anchor="middle"><text class="k" x="120" y="180">유성구</text><text class="k" x="380" y="115">대덕구</text><text class="k" x="280" y="262">서구</text><text class="k" x="346" y="318">중구</text><text class="k" x="440" y="272">동구</text><rect x="150" y="390" width="220" height="26" rx="4" fill="#fff" stroke="#0f2c35"/><text class="r" x="260" y="409">대전 밖 · 전화 상담</text></g><g transform="translate(190 262)"><path d="M0 0C-12-16-16-22-16-30a16 16 0 0 1 32 0c0 8-4 14-16 30Z" fill="#0f2c35"/><circle cx="0" cy="-30" r="6" fill="#84e0cf"/><rect x="-128" y="8" width="136" height="30" rx="4" fill="#0f2c35"/><text class="r" x="-60" y="29" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="700" fill="#fff">한성복층유리</text></g></svg>
+        <svg viewBox="0 0 520 420" role="img" aria-labelledby="map-t map-d"><title id="map-t">한성복층유리 출장 지역 약도</title><desc id="map-d">대전광역시 유성구, 서구, 중구, 동구, 대덕구 다섯 구 모두가 출장 지역이고, 대전 인근은 문의 후 출장합니다. 매장은 유성구 복용동에 있습니다.</desc><defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="3" height="8" fill="#c9dad9"/></pattern></defs><rect width="520" height="420" fill="url(#hatch)"/><polygon points="40,70 260,40 285,150 240,215 215,300 150,350 50,300 25,180" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="260,40 420,45 480,130 440,175 340,170 285,150" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="285,150 340,170 330,250 300,330 230,380 150,350 215,300 240,215" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="340,170 390,200 380,300 330,380 230,380 300,330 330,250" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><polygon points="440,175 480,130 495,260 450,360 330,380 380,300 390,200 340,170" fill="#dff5ef" stroke="#0f2c35" stroke-width="2" stroke-linejoin="round"/><g font-family="Pretendard,sans-serif" font-weight="700" fill="#0f2c35" text-anchor="middle"><text class="k" x="120" y="180">유성구</text><text class="k" x="380" y="115">대덕구</text><text class="k" x="280" y="262">서구</text><text class="k" x="346" y="318">중구</text><text class="k" x="440" y="272">동구</text><rect x="130" y="390" width="260" height="26" rx="4" fill="#fff" stroke="#0f2c35"/><text class="r" x="260" y="409">대전 인근 · 문의 후 출장</text></g><g transform="translate(190 262)"><path d="M0 0C-12-16-16-22-16-30a16 16 0 0 1 32 0c0 8-4 14-16 30Z" fill="#0f2c35"/><circle cx="0" cy="-30" r="6" fill="#84e0cf"/><rect x="-128" y="8" width="136" height="30" rx="4" fill="#0f2c35"/><text class="r" x="-60" y="29" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="700" fill="#fff">한성복층유리</text></g></svg>
         <div class="legend">
           <span><i class="base"></i>출장 지역(대전 전역)</span>
-          <span><i class="extra"></i>그 밖의 지역: 전화 상담</span>
+          <span><i class="extra"></i>대전 인근: 문의 후 출장</span>
         </div>
         <p class="dongs"><b>매장</b> 유성구 복용동 · 구 경계는 위치만 나타낸 약도입니다.</p>
       </div>
@@ -634,7 +635,7 @@ footer a{color:#fff}
           <a class="btn sm" href="https://m.place.naver.com/place/1236071188/home" target="_blank" rel="noopener">네이버 플레이스</a>
           <a class="btn sm" href="https://map.kakao.com/link/map/%ED%95%9C%EC%84%B1%EB%B3%B5%EC%B8%B5%EC%9C%A0%EB%A6%AC,36.341109,127.3141322" target="_blank" rel="noopener">카카오맵</a>
         </div>
-        <dl class="hours"><dt>전화</dt><dd><a href="tel:01083996261">010-8399-6261</a></dd><dt>출장</dt><dd>대전 전역(유성구·서구·중구·동구·대덕구). 그 밖의 지역은 전화 상담</dd><dt>영업시간</dt><dd><mark class="ask">플레이스 표시 '매일 00:00~24:00'이 맞는지 사장님 확인</mark></dd></dl>
+        <dl class="hours"><dt>전화</dt><dd><a href="tel:01083996261">010-8399-6261</a></dd><dt>출장</dt><dd>대전 전역(유성구·서구·중구·동구·대덕구). 대전 인근은 문의 후 출장</dd></dl>
         <div class="review">
           <p>방문자 리뷰와 블로그 리뷰는 네이버 플레이스에서 보실 수 있습니다.</p>
           <a class="btn sm" href="https://m.place.naver.com/place/1236071188/home" target="_blank" rel="noopener">네이버 플레이스 리뷰 보기</a>
@@ -652,7 +653,7 @@ footer a{color:#fff}
     </div>
     <div id="faq" class="faq">
       <div class="sec-head rv"><h2>자주 묻는 질문</h2></div>
-      <details><summary>어느 지역까지 출장하나요?</summary><p>대전 전역(유성구·서구·중구·동구·대덕구)에 출장합니다. 그 밖의 지역은 전화(010-8399-6261)로 문의해 주시면 자세히 상담해 드립니다.</p></details><details><summary>어떤 유리를 시공하나요?</summary><p>복층유리·로이복층유리, 강화유리, 베란다유리, 유리블럭, 유리칸막이, 유리파티션, 칼라유리 거울, 책상유리, 식탁유리를 가공·시공하고 샤시·창호 공사도 합니다.</p></details><details><summary>복층유리와 로이복층유리 중 무엇을 많이 하나요?</summary><p>두 가지 모두 시공하며, 열효율을 한 단계 높인 로이복층유리를 더 많이 시공합니다.</p></details><details><summary>유리블럭은 어디에 많이 쓰나요?</summary><p>1층 창에 많이 씁니다. 바깥에서 안이 보이지 않으면서 인테리어 효과도 있습니다.</p></details><details><summary>유리칸막이와 유리파티션은 어떻게 다른가요?</summary><p>사무실·회사에서 회의실처럼 공간을 나눌 때는 유리칸막이를, 주방과 거실을 나누거나 욕실에 쓸 때는 유리파티션을 많이 시공합니다.</p></details><details><summary>매장은 어디에 있나요?</summary><p>대전 유성구 복용로40번길 14-13(복용동 611-3)에 있습니다.</p></details>
+      <details><summary>어느 지역까지 출장하나요?</summary><p>대전 전역(유성구·서구·중구·동구·대덕구)에 출장합니다. 대전 인근 지역도 출장할 수 있으니 전화(010-8399-6261)로 먼저 문의해 주세요.</p></details><details><summary>어떤 유리를 시공하나요?</summary><p>복층유리·로이복층유리, 강화유리, 베란다유리, 유리블럭, 유리칸막이, 유리파티션, 칼라유리 거울, 책상유리, 식탁유리를 가공·시공하고 샤시·창호 공사도 합니다.</p></details><details><summary>복층유리와 로이복층유리 중 무엇을 많이 하나요?</summary><p>두 가지 모두 시공하며, 열효율을 한 단계 높인 로이복층유리를 더 많이 시공합니다.</p></details><details><summary>유리블럭은 어디에 많이 쓰나요?</summary><p>1층 창에 많이 씁니다. 바깥에서 안이 보이지 않으면서 인테리어 효과도 있습니다.</p></details><details><summary>유리칸막이와 유리파티션은 어떻게 다른가요?</summary><p>사무실·회사에서 회의실처럼 공간을 나눌 때는 유리칸막이를, 주방과 거실을 나누거나 욕실에 쓸 때는 유리파티션을 많이 시공합니다.</p></details><details><summary>매장은 어디에 있나요?</summary><p>대전 유성구 복용로40번길 14-13(복용동 611-3)에 있습니다.</p></details>
     </div>
   </div>
 </section>
@@ -664,7 +665,7 @@ footer a{color:#fff}
         <h2 id="h-quote">시공 문의</h2>
         <p>이름과 연락처를 남겨 주시면 전화로 연락드립니다.</p>
       </div>
-      <ul class="tips" aria-label="문의할 때 알려 주시면 좋은 것"><li><b>시공할 곳</b>베란다 창, 욕실, 사무실 회의실, 식탁 등</li><li><b>유리 종류</b>아시는 경우만. 몰라도 상담하며 정합니다</li><li><b>크기</b>가로×세로 대략</li><li><b>위치</b>구·동</li><li><b>사진</b>있으면 문자로 보내 주세요 <mark class="ask">문자로 사진 받으시는지 사장님 확인</mark></li></ul>
+      <ul class="tips" aria-label="문의할 때 알려 주시면 좋은 것"><li><b>시공할 곳</b>베란다 창, 욕실, 사무실 회의실, 식탁 등</li><li><b>유리 종류</b>아시는 경우만. 몰라도 상담하며 정합니다</li><li><b>크기</b>가로×세로 대략</li><li><b>위치</b>구·동</li></ul>
       <div class="btns">
         <a class="btn dark" href="tel:01083996261"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>010-8399-6261</a>
         <a class="btn" href="sms:01083996261">문자 보내기</a>
@@ -677,7 +678,7 @@ footer a{color:#fff}
           <div><label for="f-name">이름<span class="req">필수</span></label><input id="f-name" name="name" type="text" autocomplete="name" maxlength="20" aria-describedby="f-name-e"><p class="err" id="f-name-e"></p></div>
           <div><label for="f-phone">연락처<span class="req">필수</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="010-0000-0000" aria-describedby="f-phone-e"><p class="err" id="f-phone-e"></p></div>
         </div>
-        <div><label for="f-area">지역</label><select id="f-area" name="area"><option value="">고르세요</option><option>유성구</option><option>서구</option><option>중구</option><option>동구</option><option>대덕구</option><option>대전 밖</option></select></div>
+        <div><label for="f-area">지역</label><select id="f-area" name="area"><option value="">고르세요</option><option>유성구</option><option>서구</option><option>중구</option><option>동구</option><option>대덕구</option><option>대전 인근</option></select></div>
         <fieldset>
           <legend>시공 종류 <span class="hint">여러 개 고를 수 있습니다</span></legend>
           <div class="checks"><label><input type="checkbox" name="work" value="복층유리·로이복층유리">복층유리·로이복층유리</label><label><input type="checkbox" name="work" value="베란다유리">베란다유리</label><label><input type="checkbox" name="work" value="강화유리">강화유리</label><label><input type="checkbox" name="work" value="유리블럭">유리블럭</label><label><input type="checkbox" name="work" value="샤시·창호 공사">샤시·창호 공사</label><label><input type="checkbox" name="work" value="유리칸막이">유리칸막이</label><label><input type="checkbox" name="work" value="유리파티션">유리파티션</label><label><input type="checkbox" name="work" value="칼라유리 거울">칼라유리 거울</label><label><input type="checkbox" name="work" value="책상유리">책상유리</label><label><input type="checkbox" name="work" value="식탁유리">식탁유리</label><label><input type="checkbox" name="work" value="기타">기타</label></div>
@@ -699,7 +700,7 @@ footer a{color:#fff}
       <div class="done" id="done" hidden tabindex="-1">
         <h3>문의를 받았습니다</h3>
         <p>남겨 주신 번호로 연락드리겠습니다.</p>
-        <p class="demo-note" id="done-demo" hidden>초안이라 실제로 접수되지는 않았습니다.</p>
+        <p class="demo-note" id="done-demo" hidden>시험 모드라 실제로 접수되지는 않았습니다.</p>
       </div>
     </div>
   </div>
@@ -709,19 +710,19 @@ footer a{color:#fff}
 <footer>
   <div class="wrap">
     <span class="logo"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="4" fill="#84e0cf"/><rect x="5" y="5" width="9" height="20" fill="#0f2c35"/><rect x="16" y="5" width="9" height="20" fill="#e9f6f3"/><path d="M6.5 12.5 12 7M6.5 17 12 11.5M17.5 12.5 23 7" stroke="#fff" stroke-width="1.4" opacity=".85"/></svg><b>한성복층유리</b></span>
-    <dl><div><dt>상호</dt><dd>한성복층유리</dd></div><div><dt>대표</dt><dd><mark class="ask">대표자 이름 사장님 확인</mark></dd></div><div><dt>사업자등록번호</dt><dd><mark class="ask">사업자등록번호 사장님 확인</mark></dd></div><div><dt>주소</dt><dd>대전 유성구 복용로40번길 14-13</dd></div><div><dt>전화</dt><dd><a href="tel:01083996261">010-8399-6261</a></dd></div></dl>
+    <dl><div><dt>상호</dt><dd>한성복층유리</dd></div><div><dt>대표</dt><dd>지용환</dd></div><div><dt>사업자등록번호</dt><dd>664-28-00545</dd></div><div><dt>주소</dt><dd>대전 유성구 복용로40번길 14-13</dd></div><div><dt>전화</dt><dd><a href="tel:01083996261">010-8399-6261</a></dd></div></dl>
     <details class="terms policy" id="privacy"><summary>개인정보 처리방침</summary>
-      <p>한성복층유리(이하 "업체")는 「개인정보 보호법」에 따라 아래와 같이 개인정보를 처리합니다. 시행일 <mark class="ask">홈페이지 공개일 사장님 확인</mark></p>
+      <p>한성복층유리(이하 "업체")는 「개인정보 보호법」에 따라 아래와 같이 개인정보를 처리합니다. 시행일 2026-12-21</p>
       <ol>
         <li><b>시공 문의</b> 이름, 연락처, 지역, 시공 종류, 문의 내용. 문의 접수와 연락에 쓰고, 접수 후 1년이 지나면 이름·연락처 등을 파기합니다.</li>
         <li><b>방문 기록</b> 방문한 페이지, 들어온 경로(검색·광고 등), 기기 종류, 브라우저 탭마다 새로 만드는 임의 번호. 방문 통계에 쓰고, 수집 후 1년이 지나면 삭제합니다. 이름·연락처는 들어가지 않고 쿠키를 쓰지 않습니다.</li>
         <li><b>처리 위탁·국외 이전</b> 아키라인(브랜드리움): 홈페이지와 문의 접수 운영. Google LLC(미국 등): 문의 내용·방문 기록 저장(구글 시트)과 새 문의 알림 메일 발송, 문의 시 네트워크로 전송. Telegram Messenger Inc.: 새 문의 알림(가린 이름·연락처). 원하지 않으시면 전화로 문의하실 수 있습니다.</li>
         <li><b>제3자 제공</b> 업체는 개인정보를 제3자에게 제공하지 않습니다. 법령에 특별한 규정이 있는 경우는 예외입니다.</li>
         <li><b>정보주체의 권리</b> 언제든 자신의 개인정보 열람·정정·삭제·처리 정지를 요구할 수 있으며, 아래 책임자에게 요청하시면 지체 없이 처리합니다.</li>
-        <li><b>개인정보 보호책임자</b> <mark class="ask">개인정보 보호책임자 이름·연락처 사장님 확인</mark></li>
+        <li><b>개인정보 보호책임자</b> 지용환(대표), 전화 010-8399-6261</li>
       </ol>
     </details>
-    <p class="made">첫 화면 창호 교체 비교는 예시 사진입니다: Pexels 무료 사진(<a href="https://www.pexels.com/photo/5691513/" target="_blank" rel="noopener">작업 중</a>, <a href="https://www.pexels.com/photo/5691504/" target="_blank" rel="noopener">작업 후</a>).</p>
+    <p class="made">첫 화면 비교 사진은 다른 곳의 예시 사진이며 한성복층유리 시공이 아닙니다. 창 교체 — <a href="https://commons.wikimedia.org/wiki/File:Before-After_at_the_Guesthouse-Office_(6841538912).jpg" target="_blank" rel="noopener">Raquel Baranow</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.ko" target="_blank" rel="noopener">CC BY 2.0</a>(위키미디어 공용) · 주택 리모델링 — <a href="https://commons.wikimedia.org/wiki/File:Cracktown_to_Garden_District_DeLand_Florida_by_Michael_E._Arth.jpg" target="_blank" rel="noopener">Michael E. Arth</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>(위키미디어 공용) · 창호 작업 — <a href="https://www.pexels.com/photo/5691504/" target="_blank" rel="noopener">Ksenia Chernaya</a>, <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels 라이선스</a>(Pexels). 변경: 전·후 두 장을 같은 틀로 잘라 크기를 맞췄고(위키미디어 두 장은 위·아래로 붙은 원본을 나눠 씀), 바꾼 사진도 원래 라이선스를 따릅니다.</p>
     <p class="made">제작 브랜드리움 <a href="https://brandrium.kr/">brandrium.kr</a></p>
   </div>
 </footer>
@@ -780,7 +781,7 @@ footer a{color:#fff}
 
   // 문의: 브랜드리움 문의 서버(t.js의 YJ)가 붙어 있으면 보내고, 없으면 초안은 예시 처리(밖으로 나가는 요청 없음)
   // 공개판(LIVE)은 t.js를 못 받았으면(광고 차단·느린 인터넷) 실패로 알린다 — 받았다고 띄우면 문의가 조용히 사라진다
-  const CONSENT = 'hansungglass-privacy-2026-12', LIVE = false;
+  const CONSENT = 'hansungglass-privacy-2026-12', LIVE = true;
   const f = $('#qf');
   const v = n => (f.elements[n].value || '').trim();
   f.addEventListener('submit', async e => {
@@ -805,5 +806,6 @@ footer a{color:#fff}
   });
 })();
 </script>
+<script src="https://brandrium.kr/t.js" data-site="hansungglass" defer></script>
 </body>
 </html>
